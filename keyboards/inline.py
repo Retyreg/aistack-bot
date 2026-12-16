@@ -42,7 +42,7 @@ def welcome_kb(*, webinar_open: bool = True) -> InlineKeyboardMarkup:
     builder = InlineKeyboardBuilder()
     if promo_is_active():
         builder.row(
-            InlineKeyboardButton(text="Скидка на онлайн-курс", callback_data="promo_open")
+            InlineKeyboardButton(text="🎓 Курс «AI вместо штата» — 2900 ₽", callback_data="promo_open")
         )
     builder.row(InlineKeyboardButton(text=audit_texts.AUDIT_BUTTON, callback_data="audit_start"))
     if webinar_open:
@@ -58,7 +58,7 @@ def main_menu_kb() -> InlineKeyboardMarkup:
     builder = InlineKeyboardBuilder()
     if promo_is_active():
         builder.row(
-            InlineKeyboardButton(text="🎁 Скидка на онлайн-курс", callback_data="promo_open")
+            InlineKeyboardButton(text="🎓 Курс «AI вместо штата» — 2900 ₽", callback_data="promo_open")
         )
     builder.row(
         InlineKeyboardButton(text=audit_texts.AUDIT_BUTTON, callback_data="audit_start")
@@ -71,7 +71,7 @@ def main_menu_kb() -> InlineKeyboardMarkup:
             InlineKeyboardButton(text=webinar_texts.WEBINAR_BUTTON, callback_data="webinar_reg")
         )
     builder.row(InlineKeyboardButton(text=messages.WELCOME_BUTTON, callback_data="diag_start"))
-    builder.row(InlineKeyboardButton(text=messages.PRICING_BUTTON, url=get_settings().landing_url))
+    builder.row(InlineKeyboardButton(text=messages.PRICING_BUTTON, url=get_settings().course_url))
     builder.row(
         InlineKeyboardButton(
             text="💬 Связаться с автором", url=f"https://t.me/{get_settings().author_contact.lstrip('@')}"
@@ -96,7 +96,7 @@ def audit_verdict_kb() -> InlineKeyboardMarkup:
         InlineKeyboardButton(text=webinar_texts.WEBINAR_BUTTON, callback_data="webinar_reg")
     )
     builder.row(
-        InlineKeyboardButton(text=messages.PRICING_BUTTON, url=get_settings().landing_url)
+        InlineKeyboardButton(text=messages.PRICING_BUTTON, url=get_settings().course_url)
     )
     return builder.as_markup()
 
@@ -176,28 +176,33 @@ def tariff_label(key: str) -> str:
     return messages.TARIFF_LABELS[key].format(**price_params())
 
 
-def book_now_self_eb_kb() -> InlineKeyboardMarkup:
-    """Одна кнопка «Забронировать за <EB-цену>» → TariffChoice(self),
-    для пуша накануне дедлайна ранней цены."""
+def course_buy_kb() -> InlineKeyboardMarkup:
+    """Одна кнопка «Купить курс» → Stepik (course_url). Единая цена."""
     builder = InlineKeyboardBuilder()
-    builder.add(
+    builder.row(
         InlineKeyboardButton(
-            text=messages.PUSH_EARLYBIRD_BUTTON.format(**price_params()),
-            callback_data=TariffChoice(code="self").pack(),
+            text=messages.PRICING_BUTTON, url=get_settings().course_url
         )
     )
     return builder.as_markup()
 
 
+def book_now_self_eb_kb() -> InlineKeyboardMarkup:
+    """Кнопка пуша накануне EB-дедлайна — теперь просто покупка на Stepik."""
+    return course_buy_kb()
+
+
 def offer_kb(early_bird_active: bool) -> InlineKeyboardMarkup:
-    """4 кнопки: 3 тарифа + 'Остался вопрос'."""
+    """Единый оффер: покупка на Stepik + 'Остался вопрос'."""
     builder = InlineKeyboardBuilder()
-    self_label = tariff_label("self_eb" if early_bird_active else "self_regular")
-    builder.row(InlineKeyboardButton(text=self_label, callback_data=TariffChoice(code="self").pack()))
-    for code in ("supported", "personal", "ask"):
-        builder.row(
-            InlineKeyboardButton(
-                text=tariff_label(code), callback_data=TariffChoice(code=code).pack()
-            )
+    builder.row(
+        InlineKeyboardButton(
+            text=messages.PRICING_BUTTON, url=get_settings().course_url
         )
+    )
+    builder.row(
+        InlineKeyboardButton(
+            text=tariff_label("ask"), callback_data=TariffChoice(code="ask").pack()
+        )
+    )
     return builder.as_markup()

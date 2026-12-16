@@ -51,13 +51,15 @@ class Settings(BaseSettings):
     webinar_join_url: str = ""
 
     # ─── Прайс потока ─────────────────────────────────────────────────────
-    # Суммы в долларах, целыми. В текстах — только плейсхолдеры
-    # ({price_self_eb} и т.д.), см. config.price_params и funnel.render.
-    price_self_eb: int = 200
-    price_self_regular: int = 300
-    price_supported: int = 500
-    price_personal: int = 900
-    # Дефицит: «первые 20 мест» по ранней цене и 5 мест на персональном.
+    # Единая цена курса в рублях; покупка — напрямую на Stepik (course_url).
+    # Старые тарифные поля оставлены, чтобы не ломать дрип/броадкасты, но все
+    # подстановки теперь ведут к одной цене (см. price_params).
+    course_price: int = 2900
+    course_url: str = "https://stepik.org/course/299181"
+    price_self_eb: int = 2900
+    price_self_regular: int = 2900
+    price_supported: int = 2900
+    price_personal: int = 2900
     eb_seats: int = 20
     personal_seats: int = 5
 
@@ -97,17 +99,20 @@ def get_settings() -> Settings:
 
 
 def price_params() -> dict[str, str]:
-    """Прайс для подстановки в тексты: {'price_self_eb': '$200', ...}.
+    """Прайс для подстановки в тексты.
 
-    Живёт в config, а не в services/, чтобы им могли пользоваться и тексты
-    воронки (через funnel.render), и клавиатуры — без циклических импортов.
+    Единая цена курса 2900 ₽: и новые ключи ({course_price}), и старые
+    тарифные ключи ({price_self_eb} и т.д.) подставляют её — тексты дрипа
+    продолжат рендериться без правки. Валюта — рубли, покупка на Stepik.
     """
     s = get_settings()
+    rub = f"{s.course_price} ₽"
     return {
-        "price_self_eb": f"${s.price_self_eb}",
-        "price_self_regular": f"${s.price_self_regular}",
-        "price_supported": f"${s.price_supported}",
-        "price_personal": f"${s.price_personal}",
+        "course_price": rub,
+        "price_self_eb": rub,
+        "price_self_regular": rub,
+        "price_supported": rub,
+        "price_personal": rub,
         "eb_seats": str(s.eb_seats),
         "personal_seats": str(s.personal_seats),
     }

@@ -6,7 +6,7 @@ PROMO_START = datetime(2026, 11, 16, tzinfo=MSK)
 PROMO_END = datetime(2026, 11, 23, tzinfo=MSK)
 CHANNEL = "@aistackca"
 CHANNEL_URL = "https://t.me/aistackca"
-COURSE_URL = "https://stepik.org/a/299181"
+COURSE_URL = "https://stepik.org/course/299181"
 
 
 def is_active(now: datetime | None = None) -> bool:
