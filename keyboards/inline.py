@@ -42,7 +42,7 @@ def welcome_kb(*, webinar_open: bool = True) -> InlineKeyboardMarkup:
     builder = InlineKeyboardBuilder()
     if promo_is_active():
         builder.row(
-            InlineKeyboardButton(text="🎓 Курс — 2900 ₽ (−50% подписчикам канала)", callback_data="promo_open")
+            InlineKeyboardButton(text="🎄 Курс — 2900 ₽ (−50% подписчикам канала)", callback_data="promo_open")
         )
     builder.row(InlineKeyboardButton(text=audit_texts.AUDIT_BUTTON, callback_data="audit_start"))
     if webinar_open:
@@ -58,7 +58,7 @@ def main_menu_kb() -> InlineKeyboardMarkup:
     builder = InlineKeyboardBuilder()
     if promo_is_active():
         builder.row(
-            InlineKeyboardButton(text="🎓 Курс — 2900 ₽ (−50% подписчикам канала)", callback_data="promo_open")
+            InlineKeyboardButton(text="🎄 Курс — 2900 ₽ (−50% подписчикам канала)", callback_data="promo_open")
         )
     builder.row(
         InlineKeyboardButton(text=audit_texts.AUDIT_BUTTON, callback_data="audit_start")

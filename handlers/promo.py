@@ -41,9 +41,10 @@ def course_kb(url: str) -> InlineKeyboardMarkup:
 async def show_promo(message: Message) -> None:
     """Курс — 2 900 ₽; подписчикам канала AI Stack — промокод на −50% (1 450 ₽)."""
     await message.answer(
+        f"🎄 Новый год — время запустить свой продукт!\n\n"
         f"Курс «AI вместо штата» — {COURSE_PRICE}.\n\n"
-        f"Подписчикам Telegram-канала AI Stack (@aistackca) — промокод на −50%: "
-        f"цена с промокодом {PROMO_PRICE}.\n\n"
+        f"❄️ Подписчикам Telegram-канала AI Stack (@aistackca) — новогодний "
+        f"промокод на −50%: цена с промокодом {PROMO_PRICE}.\n\n"
         "1. Подпишись на канал @aistackca\n"
         "2. Вернись сюда и нажми «Я подписался — проверить»\n"
         "3. Получишь промокод и введёшь его на Stepik при оплате\n\n"

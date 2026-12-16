@@ -93,8 +93,8 @@ async def main() -> None:
     await bot.set_my_commands(
         [
             BotCommand(command="start", description="🚀 Начать заново"),
-            BotCommand(command="menu", description="📋 Меню бота"),
-            BotCommand(command="promo", description="🎓 Промокод −50% для подписчиков канала"),
+            BotCommand(command="menu", description="🎄 Меню бота"),
+            BotCommand(command="promo", description="🎄 Новогодний промокод −50%"),
             BotCommand(command="stop", description="🔕 Отписаться от сообщений"),
         ]
     )
