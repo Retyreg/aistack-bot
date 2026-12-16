@@ -9,11 +9,17 @@ from sqlalchemy import select
 from db.models import Event, Lead
 from db.session import get_session
 from handlers.audit import begin_with_idea
-from keyboards.inline import audit_offer_kb
+from keyboards.inline import audit_offer_kb, main_menu_kb
 from texts import messages
 
 logger = logging.getLogger(__name__)
 router = Router(name="common")
+
+
+@router.message(Command("menu"))
+async def cmd_menu(message: Message) -> None:
+    """Главное меню бота: все разделы одной клавиатурой."""
+    await message.answer(messages.MENU_TEXT, reply_markup=main_menu_kb())
 
 
 @router.message(Command("stop"))

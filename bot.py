@@ -7,7 +7,7 @@ from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
 from aiogram.exceptions import TelegramForbiddenError
 from aiogram.fsm.storage.memory import MemoryStorage
-from aiogram.types import ErrorEvent
+from aiogram.types import BotCommand, ErrorEvent
 from aiohttp import web
 from sqlalchemy import select
 
@@ -49,7 +49,7 @@ async def main() -> None:
     dp.include_router(webinar.router)
     dp.include_router(offer.router)
     dp.include_router(booking.router)
-    # common.router включает fallback на любое сообщение — регистрируем последним
+    # /menu живёт в common (там же /stop и fallback) — регистрируем последним
     dp.include_router(common.router)
 
     @dp.error()
@@ -88,6 +88,17 @@ async def main() -> None:
 
     logging.getLogger(__name__).info("Bot starting")
     await bot.delete_webhook(drop_pending_updates=True)
+
+    # Меню команд: синяя кнопка "Menu" слева от поля ввода.
+    await bot.set_my_commands(
+        [
+            BotCommand(command="start", description="🚀 Начать заново"),
+            BotCommand(command="menu", description="📋 Меню бота"),
+            BotCommand(command="promo", description="🎁 Скидка для подписчиков канала"),
+            BotCommand(command="stop", description="🔕 Отписаться от сообщений"),
+        ]
+    )
+
     scheduler = start_scheduler(bot)
 
     # HTTP-эндпоинт /api/lead — приём заявок с лендинга.

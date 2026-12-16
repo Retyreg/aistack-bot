@@ -2,6 +2,7 @@ import logging
 from html import escape
 
 from aiogram import F, Router
+from aiogram.filters import Command
 from aiogram.exceptions import TelegramAPIError
 from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
 from aiogram.utils.keyboard import InlineKeyboardBuilder
@@ -11,6 +12,14 @@ from services import promo
 
 logger = logging.getLogger(__name__)
 router = Router(name="promo")
+
+
+@router.message(Command("promo"))
+async def cmd_promo(message: Message) -> None:
+    """Слэш-команда из меню бота: показать акцию для подписчиков."""
+    if message.from_user is None or message.chat.type != "private":
+        return
+    await show_promo(message)
 
 
 def promo_kb() -> InlineKeyboardMarkup:

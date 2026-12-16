@@ -53,6 +53,33 @@ def welcome_kb(*, webinar_open: bool = True) -> InlineKeyboardMarkup:
     return builder.as_markup()
 
 
+def main_menu_kb() -> InlineKeyboardMarkup:
+    """Клавиатура команды /menu — все основные разделы бота одним списком."""
+    builder = InlineKeyboardBuilder()
+    if promo_is_active():
+        builder.row(
+            InlineKeyboardButton(text="🎁 Скидка на онлайн-курс", callback_data="promo_open")
+        )
+    builder.row(
+        InlineKeyboardButton(text=audit_texts.AUDIT_BUTTON, callback_data="audit_start")
+    )
+    # Лениво: services.webinar импортирует этот модуль → на верхнем уровне цикл.
+    from services import webinar as webinar_svc
+
+    if not webinar_svc.is_over():
+        builder.row(
+            InlineKeyboardButton(text=webinar_texts.WEBINAR_BUTTON, callback_data="webinar_reg")
+        )
+    builder.row(InlineKeyboardButton(text=messages.WELCOME_BUTTON, callback_data="diag_start"))
+    builder.row(InlineKeyboardButton(text=messages.PRICING_BUTTON, url=get_settings().landing_url))
+    builder.row(
+        InlineKeyboardButton(
+            text="💬 Связаться с автором", url=f"https://t.me/{get_settings().author_contact.lstrip('@')}"
+        )
+    )
+    return builder.as_markup()
+
+
 def audit_offer_kb() -> InlineKeyboardMarkup:
     """«Да, разбери мою идею» — после свободного текста в холодную."""
     builder = InlineKeyboardBuilder()
