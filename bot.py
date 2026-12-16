@@ -94,7 +94,7 @@ async def main() -> None:
         [
             BotCommand(command="start", description="🚀 Начать заново"),
             BotCommand(command="menu", description="📋 Меню бота"),
-            BotCommand(command="promo", description="🎁 Скидка для подписчиков канала"),
+            BotCommand(command="promo", description="🎓 Промокод −50% для подписчиков канала"),
             BotCommand(command="stop", description="🔕 Отписаться от сообщений"),
         ]
     )
